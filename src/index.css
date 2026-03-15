@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core palette - Deep civic blue + Amber action */
+    --background: 210 20% 98%;
+    --foreground: 215 28% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 12%;
+
+    /* Primary: Deep civic blue */
+    --primary: 213 94% 28%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 213 80% 42%;
+    --primary-glow: 213 94% 50%;
+
+    /* Secondary: Clean slate */
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 215 28% 20%;
+
+    /* Muted */
+    --muted: 210 20% 92%;
+    --muted-foreground: 215 16% 48%;
+
+    /* Accent: Amber/orange for urgency */
+    --accent: 38 95% 50%;
+    --accent-foreground: 215 28% 12%;
+    --accent-light: 38 95% 62%;
+
+    --destructive: 0 84% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 92%;
+    --ring: 213 94% 28%;
+
+    --radius: 0.75rem;
+
+    /* Status colors */
+    --status-pending: 38 95% 50%;
+    --status-assigned: 213 80% 42%;
+    --status-in-progress: 262 80% 55%;
+    --status-resolved: 142 70% 38%;
+    --status-closed: 215 16% 58%;
+
+    /* Category colors */
+    --cat-pothole: 24 95% 50%;
+    --cat-garbage: 142 70% 38%;
+    --cat-streetlight: 38 95% 50%;
+    --cat-water: 199 94% 42%;
+    --cat-drainage: 262 80% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 213 94% 22%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 38 95% 50%;
+    --sidebar-primary-foreground: 215 28% 12%;
+    --sidebar-accent: 213 60% 32%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 213 60% 30%;
+    --sidebar-ring: 213 94% 50%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(213 94% 22%) 0%, hsl(213 94% 35%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 20% 97%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(38 95% 45%) 0%, hsl(24 95% 55%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px hsl(213 94% 28% / 0.08);
+    --shadow-md: 0 4px 12px hsl(213 94% 28% / 0.12);
+    --shadow-lg: 0 8px 32px hsl(213 94% 28% / 0.16);
+    --shadow-card: 0 2px 8px hsl(213 94% 28% / 0.08), 0 0 1px hsl(213 94% 28% / 0.06);
+  }
+
+  .dark {
+    --background: 215 30% 8%;
+    --foreground: 210 30% 95%;
+    --card: 215 25% 12%;
+    --card-foreground: 210 30% 95%;
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 30% 95%;
+    --primary: 213 80% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 25% 18%;
+    --secondary-foreground: 210 30% 85%;
+    --muted: 215 25% 16%;
+    --muted-foreground: 215 16% 55%;
+    --accent: 38 95% 50%;
+    --accent-foreground: 215 28% 12%;
+    --destructive: 0 62% 40%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 20%;
+    --input: 215 25% 18%;
+    --ring: 213 80% 55%;
+    --sidebar-background: 215 30% 6%;
+    --sidebar-foreground: 210 30% 85%;
+    --sidebar-primary: 38 95% 50%;
+    --sidebar-primary-foreground: 215 28% 12%;
+    --sidebar-accent: 215 25% 14%;
+    --sidebar-accent-foreground: 210 30% 85%;
+    --sidebar-border: 215 25% 14%;
+    --sidebar-ring: 213 80% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .civic-card {
+    @apply bg-card rounded-xl border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .status-badge-pending {
+    @apply bg-amber-100 text-amber-800 border border-amber-200;
+  }
+  .status-badge-assigned {
+    @apply bg-blue-100 text-blue-800 border border-blue-200;
+  }
+  .status-badge-in_progress {
+    @apply bg-purple-100 text-purple-800 border border-purple-200;
+  }
+  .status-badge-resolved {
+    @apply bg-green-100 text-green-800 border border-green-200;
+  }
+  .status-badge-closed {
+    @apply bg-gray-100 text-gray-600 border border-gray-200;
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sidebar-foreground hover:bg-sidebar-accent hover:text-white transition-all duration-200 text-sm font-medium;
+  }
+  .sidebar-nav-item.active {
+    @apply bg-sidebar-primary text-sidebar-primary-foreground font-semibold;
+  }
+
+  .mobile-bottom-nav-item {
+    @apply flex flex-col items-center gap-1 p-2 rounded-lg transition-all duration-200;
+  }
+
+  .page-header {
+    @apply bg-primary text-primary-foreground px-4 pt-10 pb-6;
+    background: var(--gradient-hero);
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary));
+  border-radius: 2px;
+}
+
+/* Mobile safe area */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
